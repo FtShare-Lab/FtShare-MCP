@@ -61,7 +61,7 @@
     }
   },
   "image_summary": {
-    "auth_note": "下载须携带请求头 FTSHARE_API_KEY: <你的 API Key>；key 从 https://ftai.chat/me/profile 获取，建议先在环境中设置 FTSHARE_API_KEY 再执行示例命令。",
+    "auth_note": "下载须携带请求头 FTSHARE_API_KEY: <你的 API Key>；key 从 https://ftai.chat/api-keys 获取，建议先在环境中设置 FTSHARE_API_KEY 再执行示例命令。",
     "bytes": 58125,
     "content_type": "image/png",
     "curl_example": "curl -L -f -H \"FTSHARE_API_KEY: $FTSHARE_API_KEY\" -o 'a1eab19298a3d3bbda501330a03879d5984edcc1a64e8c271f529dec8e8f4896.png' 'https://market.ft.tech/gateway/api/v3/market/data/kline-pattern-annotations/a1eab19298a3d3bbda501330a03879d5984edcc1a64e8c271f529dec8e8f4896'",

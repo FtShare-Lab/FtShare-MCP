@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/assets/readme/hero.svg" width="100%" alt="FTShare MCP，让 AI Agent 调用金融数据与 FTShare 特色因子">
+  <img src="./docs/assets/readme/hero.svg" width="100%" alt="FtShare MCP，让 AI Agent 调用金融数据与 FtShare 特色因子">
 </p>
 
 <p align="center">
@@ -10,39 +10,52 @@
   <img src="https://img.shields.io/badge/MCP-Streamable_HTTP-3563E9" alt="MCP Streamable HTTP">
   <img src="https://img.shields.io/badge/service-hosted-111827" alt="Hosted service">
   <img src="https://img.shields.io/badge/tools-read--only-667085" alt="Read-only tools">
-  <a href="https://github.com/FTShare-Lab/FTShare-MCP/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-667085" alt="MIT License"></a>
+  <a href="https://ftai.chat/ftshare-gateway/doc/p/t5alo2h9"><img src="https://img.shields.io/badge/docs-FtShare-3563E9" alt="Documentation"></a>
+  <a href="https://github.com/FtShare-Lab/FtShare-MCP/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-667085" alt="MIT License"></a>
 </p>
 
 <p align="center">
   <strong>让金融数据成为 AI 的可靠上下文。</strong><br>
-  FTShare MCP 让支持 MCP 的 AI 客户端，通过自然语言调用基础金融数据与 FTShare 特色因子。
+  FtShare MCP 让支持 MCP 的 AI 客户端，通过自然语言调用基础金融数据与 FtShare 特色因子。
 </p>
 
 <p align="center">
-  <a href="https://ftai.chat/ftshare"><strong>FTShare 官网</strong></a>
-  · <a href="https://ftai.chat/me/profile">获取 API Key</a>
+  <a href="https://ftai.chat/"><strong>FtShare 官网</strong></a>
+  · <a href="https://ftai.chat/api-keys">获取 API Key</a>
   · <a href="#60-秒接入">快速接入</a>
-  · <a href="https://github.com/FTShare-Lab/FTShare-MCP/issues">问题反馈</a>
+  · <a href="https://ftai.chat/ftshare-gateway/doc/p/t5alo2h9">接口文档</a>
+  · <a href="https://github.com/FtShare-Lab/FtShare-MCP/issues">问题反馈</a>
 </p>
 
 > [!IMPORTANT]
-> 本仓库提供 MCP 工具文档、参数说明和接入示例，不包含 MCP Server 源码。公共 MCP 服务由 FTShare 托管，使用前需要配置 `FTSHARE_API_KEY`。
+> 本仓库提供 MCP 工具文档、参数说明和接入示例，不包含 MCP Server 源码。公共 MCP 服务由 FtShare 托管，使用前需要配置 `FTSHARE_API_KEY`。
 
-## FTShare MCP 是什么
+## FtShare MCP 是什么
 
-FTShare MCP 是面向 AI Agent 的只读金融数据 MCP 服务。Claude Code、Codex 及其他支持 Streamable HTTP MCP 的客户端，可以把自然语言问题转换为标准工具调用，并获得结构化、可核对的结果。
+FtShare MCP 是面向 AI Agent 的只读金融数据 MCP 服务。Claude Code、Codex 及其他支持 Streamable HTTP MCP 的客户端，可以把自然语言问题转换为标准工具调用，并获得结构化、可核对的结果。
 
-<p align="center"><sub>FTShare MCP 产品介绍 · 48 秒 · 点击下方播放按钮，直接观看</sub></p>
+- **托管服务**：无需自建服务端，配置地址与 API Key 即可使用
+- **标准协议**：MCP Streamable HTTP，工具定义以实时 `tools/list` 为准
+- **结构化结果**：业务数据与元数据分离，分页、截断和告警都能被程序读取
+- **只读工具**：不修改任何账户或交易状态
 
-https://github.com/user-attachments/assets/5f2a8475-ff7e-421a-9349-aacf284f9cc9
+## FtShare 的三种接入方式
+
+| 接入方式 | 适合场景 | 调用形态 | 仓库 |
+|---|---|---|---|
+| **MCP** | 支持 MCP 的 AI 客户端与 Agent | 标准 MCP 工具、结构化结果 | 当前仓库 |
+| **Skill** | Claude Code、Codex、OpenClaw 等 Agent 运行时 | 自然语言到数据接口的路由 | [FtShare-skill](https://github.com/FtShare-Lab/FtShare-skill) |
+| **Python SDK** | Python 程序、数据分析、量化研究 | pandas `DataFrame`、Python rows、原始 JSON | [FtShare-python-sdk](https://github.com/FtShare-Lab/FtShare-python-sdk) |
+
+三种方式连接同一套 FtShare 金融数据服务。MCP 负责标准化工具调用，Skill 负责自然语言到数据接口的路由，Python SDK 负责在代码中直接取数。
 
 ## 60 秒接入
 
 ### 1. 获取 API Key
 
-登录 [FTShare 账号中心](https://ftai.chat/me/profile)，获取当前账号的 API Key。
+登录 [FtShare API Key 管理页](https://ftai.chat/api-keys)，获取当前账号的 API Key。
 
-请求 FTShare MCP 时使用以下 HTTP Header：
+请求 FtShare MCP 时使用以下 HTTP Header：
 
 ```text
 FTSHARE_API_KEY: YOUR_FTSHARE_API_KEY
@@ -57,7 +70,7 @@ FTSHARE_API_KEY: YOUR_FTSHARE_API_KEY
 ```bash
 claude mcp add --transport http --scope user \
   --header "FTSHARE_API_KEY: YOUR_FTSHARE_API_KEY" \
-  ftshare https://market.ft.tech/gateway/mcp
+  ftshare https://ftai.chat/ftshare-gateway/mcp
 ```
 
 进入 Claude Code 后输入 `/mcp`，确认 `ftshare` 已连接。
@@ -68,7 +81,7 @@ claude mcp add --transport http --scope user \
 
 ```toml
 [mcp_servers.ftshare]
-url = "https://market.ft.tech/gateway/mcp"
+url = "https://ftai.chat/ftshare-gateway/mcp"
 http_headers = { FTSHARE_API_KEY = "YOUR_FTSHARE_API_KEY" }
 ```
 
@@ -83,7 +96,7 @@ codex mcp get ftshare
 #### 其他 MCP 客户端
 
 - Transport：`Streamable HTTP`
-- URL：`https://market.ft.tech/gateway/mcp`
+- URL：`https://ftai.chat/ftshare-gateway/mcp`
 - Header：`FTSHARE_API_KEY: YOUR_FTSHARE_API_KEY`
 
 不同客户端的字段名称可能不同，请以对应客户端的自定义 HTTP Header 文档为准。
@@ -91,7 +104,7 @@ codex mcp get ftshare
 ### 3. 提出一个特色数据问题
 
 ```text
-使用 FTShare 查询深圳机场（000089）在 2026 年 9 月 1 日的上升旗形标注，返回图片 hash、标注图和识别理由。
+使用 FtShare 查询深圳机场（000089）在 2026 年 9 月 1 日的上升旗形标注，返回图片 hash、标注图和识别理由。
 ```
 
 **返回结果**
@@ -147,19 +160,39 @@ a1eab19298a3d3bbda501330a03879d5984edcc1a64e8c271f529dec8e8f4896
 
 </details>
 
-## FTShare 的三种接入方式
+### 还可以这样问
 
-| 接入方式 | 适合场景 | 调用形态 | 仓库 |
-|---|---|---|---|
-| **Python SDK** | Python 程序、数据分析、量化研究 | pandas `DataFrame`、Python rows、原始 JSON | [FTShare-python-sdk](https://github.com/FTShare-Lab/FTShare-python-sdk) |
-| **MCP** | 支持 MCP 的 AI 客户端与 Agent | 标准 MCP 工具、结构化结果 | 当前仓库 |
-| **Skill** | Claude Code、Codex、OpenClaw 等 Agent 运行时 | 自然语言到数据接口的路由 | [FTShare-skill](https://github.com/FTShare-Lab/FTShare-skill) |
+```text
+用 FtShare 查一下今天的涨停梯队和连板高度分布。
+用 FtShare 看一下半导体板块最近 5 个交易日的资金净流入排名。
+用 FtShare 取贵州茅台（600519）最近 60 个交易日的日 K 线，并给出新闻情绪因子的分项。
+```
 
-三种方式连接同一套 FTShare 金融数据服务。MCP 负责标准化工具调用，Skill 负责自然语言到数据接口的路由。
+## 读取返回结果
+
+成功结果同时位于 MCP 的 JSON TextContent 和服务端 `structuredContent` 中，两者同值。程序应读取 `structuredContent`：
+
+```text
+structuredContent
+├── data                      业务数据
+└── metadata
+    ├── schema_version        数据结构版本
+    ├── source                数据来源
+    ├── tool                  实际调用的工具
+    ├── operation             操作类型
+    ├── total / returned      总行数与本次返回行数
+    ├── pagination            分页状态
+    ├── truncated             结果是否被截断
+    └── warnings              数据告警
+```
+
+请同时检查 `metadata.truncated`、分页状态和 `warnings`，不要只依赖文本摘要。工具执行错误以 `isError: true` 返回，并附带结构化错误码。
+
+例外：`ft_v3_kline_pattern_image` 直接返回 `image/png`，不提供 `structuredContent`，其文本内容中包含图片 URL 与下载示例。
 
 ## 当前服务
 
-- **公共地址：** `https://market.ft.tech/gateway/mcp`
+- **公共地址：** `https://ftai.chat/ftshare-gateway/mcp`
 - **传输协议：** MCP Streamable HTTP
 - **鉴权方式：** `FTSHARE_API_KEY` HTTP Header
 - **工具属性：** 只读金融数据工具
@@ -172,13 +205,13 @@ a1eab19298a3d3bbda501330a03879d5984edcc1a64e8c271f529dec8e8f4896
 - A 股行情、K 线、涨跌停、资金流、交易参考与公司数据
 - ETF、指数、基金、期货、债券和贵金属
 - 港股、美股、宏观经济、公告、研报和财经新闻
-- FTShare 特色因子：新闻情绪因子、K 线形态标注、相关性 Top-K、信号快照等
+- FtShare 特色因子：新闻情绪因子、K 线形态标注、相关性 Top-K、信号快照等
 
 ## 数据目录
 
 最新接口、参数、字段、数据权限和更新状态，请查看：
 
-**[FTShare 最新数据接口文档](https://market.ft.tech/gateway/doc)**
+**[FtShare 最新数据接口文档](https://ftai.chat/ftshare-gateway/doc/p/t5alo2h9)**
 
 当前文档目录覆盖：现货数据、宏观经济、大模型语料、股票数据、美股数据、公募基金、ETF 专题、港股数据、期货数据、债券专题和指数专题。
 
@@ -215,18 +248,19 @@ tools/call
 
 ## 社区与反馈
 
-- 使用问题与功能建议：[GitHub Issues](https://github.com/FTShare-Lab/FTShare-MCP/issues)
-- 正式产品与套餐：[FTShare](https://ftai.chat/ftshare)
-- API Key 管理：[账号中心](https://ftai.chat/me/profile)
-- Python SDK：[FTShare-python-sdk](https://github.com/FTShare-Lab/FTShare-python-sdk)
-- Agent Skill：[FTShare-skill](https://github.com/FTShare-Lab/FTShare-skill)
+- 使用问题与功能建议：[GitHub Issues](https://github.com/FtShare-Lab/FtShare-MCP/issues)
+- 正式产品与套餐：[FtShare 官网](https://ftai.chat/)
+- API Key 管理：[API Key 管理页](https://ftai.chat/api-keys)
+- 接口文档：[FtShare 数据接口文档](https://ftai.chat/ftshare-gateway/doc/p/t5alo2h9)
+- Agent Skill：[FtShare-skill](https://github.com/FtShare-Lab/FtShare-skill)
+- Python SDK：[FtShare-python-sdk](https://github.com/FtShare-Lab/FtShare-python-sdk)
 
-### 加入 FTShare 社区交流群
+### 加入 FtShare 社区交流群
 
-欢迎加入 FTShare 社区交流群，讨论 MCP 接入、特色因子、金融数据接口、Skill 和 Agent 使用。
+欢迎加入 FtShare 社区交流群，讨论 MCP 接入、特色因子、金融数据接口、Skill 和 Agent 使用。
 
 <p align="center">
-  <img src="./docs/assets/wechat-group-20261009.jpg" width="320" alt="FTShare 微信社区交流群二维码">
+  <img src="./docs/assets/wechat-group-20261009.jpg" width="320" alt="FtShare 微信社区交流群二维码">
 </p>
 
 > 群内用于交流使用经验和补充问题信息；Bug、功能需求和工具文档问题建议优先通过 GitHub Issues 提交。
@@ -235,8 +269,8 @@ tools/call
 
 ## License
 
-本仓库文档和示例采用 MIT License。开源许可证不自动包含 FTShare 托管数据服务的访问额度、数据授权、再分发权或商业数据使用权。
+本仓库文档和示例采用 MIT License。开源许可证不自动包含 FtShare 托管数据服务的访问额度、数据授权、再分发权或商业数据使用权。
 
 ---
 
-<p align="center"><strong>FTShare</strong> · 让金融数据成为 AI 的可靠上下文</p>
+<p align="center"><strong>FtShare</strong> · 让金融数据成为 AI 的可靠上下文</p>
