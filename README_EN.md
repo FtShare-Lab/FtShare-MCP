@@ -34,10 +34,11 @@
 
 FtShare MCP is a hosted, read-only financial-data service for AI agents. Claude Code, Codex, and other Streamable HTTP MCP clients can turn natural-language questions into standard tool calls and receive structured, verifiable results.
 
-- **Hosted service**: no server to run — configure the endpoint and an API key
-- **Standard protocol**: MCP Streamable HTTP; live `tools/list` is the source of truth for tool definitions
-- **Structured results**: business data is separated from metadata, so pagination, truncation, and warnings are machine-readable
-- **Read-only tools**: no account or trading state is ever modified
+<p align="center">
+  <a href="https://ftai.chat/"><img src="./docs/assets/readme/ftshare-website.png" width="100%" alt="FtShare homepage showing the FtShare and FtAi product entry points"></a>
+</p>
+
+<p align="center"><sub>FtShare's public product page is currently in Chinese. Click the image to open it.</sub></p>
 
 ## Three ways to use FtShare
 

@@ -34,10 +34,11 @@
 
 FtShare MCP 是面向 AI Agent 的只读金融数据 MCP 服务。Claude Code、Codex 及其他支持 Streamable HTTP MCP 的客户端，可以把自然语言问题转换为标准工具调用，并获得结构化、可核对的结果。
 
-- **托管服务**：无需自建服务端，配置地址与 API Key 即可使用
-- **标准协议**：MCP Streamable HTTP，工具定义以实时 `tools/list` 为准
-- **结构化结果**：业务数据与元数据分离，分页、截断和告警都能被程序读取
-- **只读工具**：不修改任何账户或交易状态
+<p align="center">
+  <a href="https://ftai.chat/"><img src="./docs/assets/readme/ftshare-website.png" width="100%" alt="FtShare 官网首页，展示 FtShare 与 FtAi 双产品入口及金融数据能力"></a>
+</p>
+
+<p align="center"><sub>FtShare 官网。点击图片进入产品与套餐页面。</sub></p>
 
 ## FtShare 的三种接入方式
 
